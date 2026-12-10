@@ -129,7 +129,7 @@
       white-space: nowrap;
     }
     .pill.usd { color: #4ade80; }
-           .grid-main {
+        .grid-main {
       display: grid;
       grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
       gap: 12px;
@@ -402,9 +402,8 @@
     }
   </style>
 </head>
-  <body>
+<body>
   <div class="shell">
-    <!-- Top Bar: FXtradersglobal.com (979254@) + Demo/Real + Register/Login/Logout + Deposit/Withdrawal -->
     <div class="topbar">
       <div class="topbar-row">
         <div class="brand-tap" id="brandLogo" title="Tap to open Settings Panel">FXtradersglobal.com</div>
@@ -431,7 +430,6 @@
       </div>
     </div>
 
-    <!-- Register / Log In Panel -->
     <div class="card auth-panel" id="authPanel">
       <div class="card-title">
         <span id="authTitle">Create Account (Register)</span>
@@ -447,7 +445,6 @@
       <div class="log-box" id="authMsg"></div>
     </div>
 
-    <!-- Secret Admin Panel: Tap FXtradersglobal.com + Passcode 979254@ -->
     <div class="card admin-panel" id="adminPanel">
       <div class="card-title" style="color:var(--gold);">
         <span>FXtradersglobal.com Settings Panel</span>
@@ -479,7 +476,6 @@
         <input type="number" id="setBalanceInput" step="0.01" placeholder="e.g. 1000.00" />
         <button class="btn-primary" onclick="applyAdminBalance()">Save USD Balance</button>
 
-        <!-- OptimaPay Gateway Integration Settings -->
         <div class="sub-box">
           <div class="card-title" style="color:var(--gold); margin-bottom:6px;">
             <span>OptimaPay Gateway Link</span>
@@ -523,7 +519,6 @@
       </div>
     </div>
 
-    <!-- Main Chart + Supply/Demand Zones + Trace & Zoom + BUY/SELL -->
     <div class="grid-main">
       <div class="card">
         <div class="card-title">
@@ -541,7 +536,6 @@
           <canvas id="candleCanvas"></canvas>
         </div>
 
-        <!-- Trace Back, Zoom & Supply/Demand Zones Bar -->
         <div class="trace-bar">
           <button class="trace-btn" onclick="stepTrace(-10)" title="Go back 10 candles">&lt;&lt;</button>
           <button class="trace-btn" onclick="stepTrace(-1)" title="Go back 1 candle">&lt;</button>
@@ -554,7 +548,6 @@
           <span class="trace-meta" id="traceMeta">Live (38 bars)</span>
         </div>
 
-        <!-- Real-Time Candle Movement Calculations -->
         <div class="calc-grid" id="candleCalcGrid">
           <div class="calc-box">
             <div class="calc-lbl" id="lblDelta">Candle Move (Δ)</div>
@@ -614,7 +607,6 @@
       </div>
     </div>
 
-    <!-- Cashier Section (All African Countries + US, USD Currency, Zero Bonus on Real) -->
     <div class="card" id="cashierSection">
       <div class="card-title">
         <span>Cashier — All African Countries & US (USD $)</span>
@@ -661,8 +653,8 @@
 
       <div class="log-box" id="cashierLog"></div>
     </div>
-  </div>
-    <script>
+            </div>
+              <script>
     const ADMIN_PASSCODE = "979254@";
     const OPTIMA_STORAGE_KEY = "fxtradersglobal_optimapay_config_v1";
     const USERS_STORAGE_KEY = "fxtradersglobal_registered_users_v1";
@@ -949,8 +941,8 @@
       updateCashierButton();
       document.getElementById("cashierSection").scrollIntoView({ behavior: "smooth" });
     }
-    </script>
-      <script>
+              </script>
+               <script>
     function toggleSupplyDemandZones() {
       market.showZones = !market.showZones;
       document.getElementById("toggleZonesBtn").classList.toggle("zone-on", market.showZones);
@@ -1227,8 +1219,8 @@
         </div>`;
       }).join("");
     }
-      </script>
-      <script>
+               </script>
+    <script>
     function drawArrowSegment(ctx, x1, y1, x2, y2, withHead) {
       ctx.beginPath();
       ctx.moveTo(x1, y1);
@@ -1543,7 +1535,7 @@
           `${market.accountMode.toUpperCase()} balance set to $${val.toFixed(2)} USD.`;
       }
     }
-      </script>
+    </script>
       <script>
     const ALL_COUNTRIES = [
       "United States",
@@ -1710,4 +1702,3 @@
   </script>
 </body>
 </html>
-

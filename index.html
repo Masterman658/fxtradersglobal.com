@@ -6,9 +6,9 @@
   <title>FXtradersglobal.com — Live Candlestick Trading & USD Cashier</title>
   <style>
     :root {
-      --bg: #070b16;
-      --panel: #10182b;
-      --panel-2: #17223b;
+      --bg: #050811;
+      --panel: #0b1120;
+      --panel-2: #121c33;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --buy: #16a34a;
@@ -27,7 +27,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #101b36, var(--bg) 65%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 10px;
@@ -89,7 +89,7 @@
     .nav-btn.logout { border-color: rgba(239,68,68,0.5); color: #fca5a5; }
     .mode-switch {
       display: inline-flex;
-      background: #090e1c;
+      background: #060912;
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 2px;
@@ -163,14 +163,14 @@
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #f8fafc;
+      background: #060911;
       touch-action: none;
       cursor: grab;
     }
     .chart-wrap:active { cursor: grabbing; }
     canvas#candleCanvas {
       width: 100%;
-      height: 310px;
+      height: 325px;
       display: block;
     }
     .trace-bar {
@@ -178,7 +178,7 @@
       align-items: center;
       gap: 5px;
       margin-top: 8px;
-      background: #090e1c;
+      background: #060912;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 7px 9px;
@@ -199,11 +199,6 @@
       background: rgba(34, 197, 94, 0.2);
       border-color: #22c55e;
       color: #86efac;
-    }
-    .trace-btn.zone-on {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--accent);
-      color: #bae6fd;
     }
     .trace-range {
       flex: 1;
@@ -227,7 +222,7 @@
       .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .calc-box {
-      background: #090e1c;
+      background: #060912;
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 7px 9px;
@@ -256,7 +251,7 @@
       padding: 10px 11px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: #090e1c;
+      background: #060912;
       color: var(--text);
       font-size: 0.92rem;
       margin-bottom: 10px;
@@ -335,7 +330,7 @@
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: 9px;
-      background: #090e1c;
+      background: #060912;
       margin-bottom: 6px;
     }
     .country-row {
@@ -362,7 +357,7 @@
       padding: 8px 6px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #090e1c;
+      background: #060912;
       color: var(--muted);
       font-size: 0.78rem;
       font-weight: 700;
@@ -376,7 +371,7 @@
     }
     .helper-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
     .log-box {
-      background: #090e1c;
+      background: #060912;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
@@ -543,7 +538,6 @@
           <button class="trace-btn" onclick="stepTrace(1)" title="Move forward 1 candle">&gt;</button>
           <button class="trace-btn" onclick="zoomCandles(-8)" title="Zoom in">+</button>
           <button class="trace-btn" onclick="zoomCandles(8)" title="Zoom out">-</button>
-          <button class="trace-btn zone-on" id="toggleZonesBtn" onclick="toggleSupplyDemandZones()" title="Toggle Supply/Demand Zones & Arrows">Zones</button>
           <button class="trace-btn live-active" id="goLiveBtn" onclick="returnToLive()">Live</button>
           <span class="trace-meta" id="traceMeta">Live (38 bars)</span>
         </div>
@@ -653,8 +647,8 @@
 
       <div class="log-box" id="cashierLog"></div>
     </div>
-            </div>
-              <script>
+  </div>
+    <script>
     const ADMIN_PASSCODE = "979254@";
     const OPTIMA_STORAGE_KEY = "fxtradersglobal_optimapay_config_v1";
     const USERS_STORAGE_KEY = "fxtradersglobal_registered_users_v1";
@@ -676,7 +670,6 @@
       maxVisible: 120,
       viewOffset: 0,
       inspectedIdx: null,
-      showZones: true,
       accountMode: "demo",
       balances: { demo: 1000.00, real: 0.00 },
       trades: { demo: [], real: [] },
@@ -941,12 +934,14 @@
       updateCashierButton();
       document.getElementById("cashierSection").scrollIntoView({ behavior: "smooth" });
     }
-              </script>
-               <script>
-    function toggleSupplyDemandZones() {
-      market.showZones = !market.showZones;
-      document.getElementById("toggleZonesBtn").classList.toggle("zone-on", market.showZones);
-      drawChart();
+    </script>
+      <script>
+    function formatStamp(ts) {
+      const d = new Date(ts);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${d.getDate()} ${months[d.getMonth()]} ${hh}:${mm}`;
     }
 
     function getMaxOffset() {
@@ -1065,6 +1060,8 @@
     function seedCandles() {
       const cfg = ASSETS[market.asset];
       let p = cfg.price;
+      const now = Date.now();
+      const barMs = 60000;
       market.candles = [];
       for (let i = 0; i < 160; i++) {
         const wave = Math.sin(i * 0.22) * cfg.step * 2.2;
@@ -1073,7 +1070,8 @@
         const close = Math.max(0.0001, open + delta);
         const high = Math.max(open, close) + Math.random() * cfg.step * 2.1;
         const low = Math.max(0.0001, Math.min(open, close) - Math.random() * cfg.step * 2.1);
-        market.candles.push({ open, close, high, low });
+        const ts = now - (159 - i) * barMs;
+        market.candles.push({ open, close, high, low, ts });
         p = close;
       }
       market.viewOffset = 0;
@@ -1098,7 +1096,13 @@
 
       if (Math.random() < 0.14) {
         const nextOpen = last.close;
-        market.candles.push({ open: nextOpen, close: nextOpen, high: nextOpen, low: nextOpen });
+        market.candles.push({
+          open: nextOpen,
+          close: nextOpen,
+          high: nextOpen,
+          low: nextOpen,
+          ts: Date.now()
+        });
         if (market.candles.length > 260) {
           market.candles.shift();
           if (market.inspectedIdx !== null) {
@@ -1219,31 +1223,14 @@
         </div>`;
       }).join("");
     }
-               </script>
-    <script>
-    function drawArrowSegment(ctx, x1, y1, x2, y2, withHead) {
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      if (withHead) {
-        const ang = Math.atan2(y2 - y1, x2 - x1);
-        const headLen = 7;
-        ctx.beginPath();
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - headLen * Math.cos(ang - Math.PI / 6), y2 - headLen * Math.sin(ang - Math.PI / 6));
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - headLen * Math.cos(ang + Math.PI / 6), y2 - headLen * Math.sin(ang + Math.PI / 6));
-        ctx.stroke();
-      }
-    }
-
+      </script>
+        <script>
     function drawChart() {
       const canvas = document.getElementById("candleCanvas");
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
       const cssW = Math.max(260, rect.width || 520);
-      const cssH = 310;
+      const cssH = 325;
 
       if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
         canvas.width = Math.round(cssW * dpr);
@@ -1253,7 +1240,8 @@
       const ctx = canvas.getContext("2d");
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      ctx.fillStyle = market.showZones ? "#ffffff" : "#060a14";
+      // Clean dark MT5-style chart background
+      ctx.fillStyle = "#060911";
       ctx.fillRect(0, 0, cssW, cssH);
 
       const { startIdx, slice } = getVisibleSlice();
@@ -1265,91 +1253,70 @@
       const minP = stats.swingLow;
       const span = Math.max(0.00001, maxP - minP);
 
-      const padTop = 16;
-      const padBot = 20;
-      const rightPad = 78;
+      const padTop = 14;
+      const padBot = 26;
+      const rightPad = 76;
       const plotW = Math.max(80, cssW - rightPad - 8);
       const plotH = cssH - padTop - padBot;
       const yFor = val => padTop + ((maxP - val) / span) * plotH;
       const priceForY = py => maxP - ((py - padTop) / Math.max(1, plotH)) * span;
 
-      ctx.strokeStyle = market.showZones ? "rgba(15,23,42,0.07)" : "rgba(148,163,184,0.12)";
-      ctx.lineWidth = 1;
-      for (let g = 0; g <= 5; g++) {
-        const gy = padTop + (plotH / 5) * g;
-        ctx.beginPath();
-        ctx.moveTo(6, gy);
-        ctx.lineTo(plotW, gy);
-        ctx.stroke();
-      }
-
       const dec = ASSETS[market.asset].decimals;
-
-      if (market.showZones) {
-        const zones = [
-          { label: "Supply", topFrac: 0.05, botFrac: 0.14, fill: "rgba(148,163,184,0.22)" },
-          { label: "Supply", topFrac: 0.18, botFrac: 0.25, fill: "rgba(148,163,184,0.20)" },
-          { label: "DBS", topFrac: 0.30, botFrac: 0.36, fill: "rgba(148,163,184,0.18)" },
-          { label: "Minor demand", topFrac: 0.49, botFrac: 0.58, fill: "rgba(203,213,225,0.34)" },
-          { label: "Tested demand", topFrac: 0.64, botFrac: 0.72, fill: "rgba(203,213,225,0.30)" },
-          { label: "Flip area", topFrac: 0.78, botFrac: 0.85, fill: "rgba(203,213,225,0.26)" },
-          { label: "Demand", topFrac: 0.91, botFrac: 0.98, fill: "rgba(203,213,225,0.30)" }
-        ];
-
-        ctx.font = "700 10px system-ui, sans-serif";
-        zones.forEach(z => {
-          const zy1 = padTop + z.topFrac * plotH;
-          const zy2 = padTop + z.botFrac * plotH;
-          const zh = Math.max(8, zy2 - zy1);
-
-          ctx.fillStyle = z.fill;
-          ctx.fillRect(6, zy1, plotW - 6, zh);
-
-          ctx.strokeStyle = "rgba(15,23,42,0.25)";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(6, zy1);
-          ctx.lineTo(plotW, zy1);
-          ctx.moveTo(6, zy2);
-          ctx.lineTo(plotW, zy2);
-          ctx.stroke();
-
-          ctx.fillStyle = "#0f172a";
-          ctx.fillText(z.label, Math.max(12, plotW * 0.28), zy1 + zh / 2 + 3);
-
-          const zPx = priceForY(zy1);
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(plotW + 4, zy1 - 8, rightPad - 8, 16);
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(zPx.toFixed(dec), plotW + 7, zy1 + 3);
-        });
-
-        const axBase = plotW * 0.44;
-        const yA = padTop + plotH * 0.34;
-        const yB = padTop + plotH * 0.56;
-        const yC = padTop + plotH * 0.22;
-        const yD = padTop + plotH * 0.89;
-        const yE = padTop + plotH * 0.58;
-        const yF = padTop + plotH * 0.72;
-
-        ctx.strokeStyle = "#111827";
-        ctx.lineWidth = 1.2;
-        drawArrowSegment(ctx, axBase, yA, axBase + plotW * 0.11, yB, false);
-        drawArrowSegment(ctx, axBase + plotW * 0.11, yB, axBase + plotW * 0.22, yC, true);
-        drawArrowSegment(ctx, axBase + plotW * 0.14, yE, axBase + plotW * 0.26, yF, false);
-        drawArrowSegment(ctx, axBase + plotW * 0.26, yF, axBase + plotW * 0.34, yD, false);
-        drawArrowSegment(ctx, axBase + plotW * 0.34, yD, axBase + plotW * 0.43, yF, true);
-      }
-
       const stepX = (plotW - 12) / Math.max(1, slice.length);
       const candleW = Math.max(3, stepX * 0.62);
       const xCenter = i => 8 + i * stepX + stepX / 2;
 
+      // Dashed horizontal grid lines + live right-axis price values
+      const gridRows = 7;
+      ctx.font = "600 10px system-ui, sans-serif";
+      for (let g = 0; g <= gridRows; g++) {
+        const gy = padTop + (plotH / gridRows) * g;
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(6, gy);
+        ctx.lineTo(plotW, gy);
+        ctx.stroke();
+        ctx.restore();
+
+        const lvlPrice = priceForY(gy);
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText(lvlPrice.toFixed(dec), plotW + 6, gy + 3);
+      }
+
+      // Dashed vertical time grid + date/time labels along the bottom axis
+      const timeCols = Math.min(4, Math.max(2, Math.floor(plotW / 125)));
+      for (let t = 0; t < timeCols; t++) {
+        const frac = timeCols === 1 ? 0.5 : t / (timeCols - 1);
+        const idx = Math.min(slice.length - 1, Math.round(frac * (slice.length - 1)));
+        const c = slice[idx];
+        const tx = xCenter(idx);
+
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(tx, padTop);
+        ctx.lineTo(tx, padTop + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        if (c && c.ts) {
+          const stamp = formatStamp(c.ts);
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(stamp, Math.max(6, Math.min(plotW - 58, tx - 28)), cssH - 8);
+        }
+      }
+
+      // Candles
       slice.forEach((c, i) => {
         const globalIdx = startIdx + i;
         const x = xCenter(i);
         const bull = c.close >= c.open;
-        const col = bull ? (market.showZones ? "#0d9488" : "#22c55e") : (market.showZones ? "#e11d48" : "#ef4444");
+        const col = bull ? "#14b8a6" : "#ef4444";
 
         if (market.inspectedIdx === globalIdx) {
           ctx.fillStyle = "rgba(56, 189, 248, 0.18)";
@@ -1369,12 +1336,13 @@
         ctx.fillRect(x - candleW / 2, topY, candleW, Math.max(2, botY - topY));
       });
 
+      // Live price line + highlighted right-axis tag
       const lastPx = currentPrice();
       if (lastPx >= minP && lastPx <= maxP) {
         const ly = yFor(lastPx);
         ctx.save();
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "#e11d48";
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = "#38bdf8";
         ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(6, ly);
@@ -1382,12 +1350,20 @@
         ctx.stroke();
         ctx.restore();
 
-        ctx.fillStyle = "#e11d48";
-        ctx.fillRect(plotW + 2, ly - 10, rightPad - 4, 20);
+        ctx.fillStyle = "#2563eb";
+        ctx.fillRect(plotW + 3, ly - 10, rightPad - 5, 20);
         ctx.fillStyle = "#ffffff";
         ctx.font = "700 10px system-ui, sans-serif";
         ctx.fillText(lastPx.toFixed(dec), plotW + 6, ly + 3);
       }
+
+      // Live current date & time badge at bottom-right
+      const nowStamp = formatStamp(Date.now());
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(plotW + 3, padTop + plotH + 3, rightPad - 5, 18);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 9.5px system-ui, sans-serif";
+      ctx.fillText(nowStamp.slice(-5), plotW + 14, cssH - 8);
     }
 
     (function setupChartTracingAndZoom() {
@@ -1413,7 +1389,7 @@
         const dx = clientX - dragStartX;
         if (Math.abs(dx) > 6) moved = true;
         const rect = canvas.getBoundingClientRect();
-        const plotW = Math.max(80, (rect.width || 520) - 86);
+        const plotW = Math.max(80, (rect.width || 520) - 84);
         const stepX = plotW / Math.max(1, market.visibleCount);
         const barsShift = Math.round(dx / Math.max(4, stepX));
         const maxOff = getMaxOffset();
@@ -1426,7 +1402,7 @@
         if (!moved) {
           const rect = canvas.getBoundingClientRect();
           const xInCanvas = clientX - rect.left;
-          const plotW = Math.max(80, (rect.width || 520) - 86);
+          const plotW = Math.max(80, (rect.width || 520) - 84);
           const { startIdx, slice } = getVisibleSlice();
           const stepX = (plotW - 12) / Math.max(1, slice.length);
           const localIdx = Math.floor((xInCanvas - 8) / Math.max(1, stepX));
@@ -1535,8 +1511,8 @@
           `${market.accountMode.toUpperCase()} balance set to $${val.toFixed(2)} USD.`;
       }
     }
-    </script>
-      <script>
+        </script>
+          <script>
     const ALL_COUNTRIES = [
       "United States",
       "Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi",
